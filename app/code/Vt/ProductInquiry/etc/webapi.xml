@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Web API Configuration
+ *
+ * Exposes the InquiryRepository::getList method as a REST endpoint.
+ * Magento automatically generates the REST route from the service contract.
+ *
+ * Endpoint: GET /rest/V1/vt/inquiries?searchCriteria=
+ * Access:   Requires admin-level ACL (Vt_ProductInquiry::inquiry_view)
+ *
+ * @category  Vt
+ * @package   Vt_ProductInquiry
+ */
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <route url="/V1/vt/inquiries" method="GET">
+        <service class="Vt\ProductInquiry\Api\InquiryRepositoryInterface" method="getList"/>
+        <resources>
+            <resource ref="Vt_ProductInquiry::inquiry_view"/>
+        </resources>
+    </route>
+</routes>

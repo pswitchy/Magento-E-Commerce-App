@@ -1,0 +1,23 @@
+{
+    "vt_product_inquiry": {
+        "column": {
+            "inquiry_id": true,
+            "product_id": true,
+            "customer_name": true,
+            "customer_email": true,
+            "message": true,
+            "status": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "index": {
+            "VT_PRODUCT_INQUIRY_PRODUCT_ID": true,
+            "VT_PRODUCT_INQUIRY_STATUS": true,
+            "VT_PRODUCT_INQUIRY_CUSTOMER_EMAIL": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "VT_PRODUCT_INQUIRY_PRODUCT_ID_CATALOG_PRODUCT_ENTITY_ENTITY_ID": true
+        }
+    }
+}

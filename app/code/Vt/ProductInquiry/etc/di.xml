@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Dependency Injection Configuration
+ *
+ * Maps interfaces to their concrete implementations. This is the backbone of
+ * Magento's service contract architecture — code depends on interfaces,
+ * and this file wires up the actual classes at runtime.
+ *
+ * @category  Vt
+ * @package   Vt_ProductInquiry
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Bind Repository Interface to Implementation -->
+    <preference for="Vt\ProductInquiry\Api\InquiryRepositoryInterface"
+                type="Vt\ProductInquiry\Model\InquiryRepository"/>
+
+    <!-- Bind Data Interface to Model -->
+    <preference for="Vt\ProductInquiry\Api\Data\InquiryInterface"
+                type="Vt\ProductInquiry\Model\Inquiry"/>
+
+    <!-- Bind Search Results Interface -->
+    <preference for="Vt\ProductInquiry\Api\Data\InquirySearchResultsInterface"
+                type="Magento\Framework\Api\SearchResults"/>
+</config>

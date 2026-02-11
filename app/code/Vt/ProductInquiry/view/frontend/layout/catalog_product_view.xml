@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Product Detail Page Layout Update
+ *
+ * Adds the product inquiry form block to the PDP. The block is inserted
+ * into the 'product.info.main' container so it appears below the
+ * product information section.
+ *
+ * @category  Vt
+ * @package   Vt_ProductInquiry
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="product.info.main">
+            <block class="Vt\ProductInquiry\Block\InquiryForm"
+                   name="vt.product.inquiry.form"
+                   template="Vt_ProductInquiry::inquiry_form.phtml"
+                   after="-"/>
+        </referenceContainer>
+    </body>
+</page>

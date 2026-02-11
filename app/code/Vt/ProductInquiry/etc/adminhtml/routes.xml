@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Admin Routes Configuration
+ *
+ * Registers the 'vtinquiry' frontName for the adminhtml area.
+ * Admin controllers will be accessible under the admin panel
+ * via /admin/vtinquiry/controller/action URLs.
+ *
+ * @category  Vt
+ * @package   Vt_ProductInquiry
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+    <router id="admin">
+        <route id="vtinquiry" frontName="vtinquiry">
+            <module name="Vt_ProductInquiry"/>
+        </route>
+    </router>
+</config>

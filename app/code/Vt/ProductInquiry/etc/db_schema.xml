@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Declarative Schema
+ *
+ * Defines the `vt_product_inquiry` table using Magento's declarative schema approach.
+ * This replaces legacy InstallSchema/UpgradeSchema scripts and is idempotent —
+ * Magento computes the diff and applies only the necessary changes.
+ *
+ * @category  Vt
+ * @package   Vt_ProductInquiry
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="vt_product_inquiry" resource="default" engine="innodb"
+           comment="VT Product Inquiry Table">
+        <!-- Primary Key -->
+        <column xsi:type="int" name="inquiry_id" unsigned="true" nullable="false"
+                identity="true" comment="Inquiry ID"/>
+
+        <!-- Foreign Key: references catalog_product_entity -->
+        <column xsi:type="int" name="product_id" unsigned="true" nullable="false"
+                comment="Product ID"/>
+
+        <!-- Customer Information -->
+        <column xsi:type="varchar" name="customer_name" nullable="false" length="255"
+                comment="Customer Name"/>
+        <column xsi:type="varchar" name="customer_email" nullable="false" length="255"
+                comment="Customer Email"/>
+
+        <!-- Inquiry Content -->
+        <column xsi:type="text" name="message" nullable="false"
+                comment="Inquiry Message"/>
+
+        <!-- Status: 'pending', 'reviewed', 'closed' -->
+        <column xsi:type="varchar" name="status" nullable="false" length="32"
+                default="pending" comment="Inquiry Status"/>
+
+        <!-- Timestamps -->
+        <column xsi:type="timestamp" name="created_at" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Creation Time"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="false"
+                default="CURRENT_TIMESTAMP" on_update="true"
+                comment="Update Time"/>
+
+        <!-- Constraints -->
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="inquiry_id"/>
+        </constraint>
+
+        <constraint xsi:type="foreign" referenceId="VT_PRODUCT_INQUIRY_PRODUCT_ID_CATALOG_PRODUCT_ENTITY_ENTITY_ID"
+                    table="vt_product_inquiry" column="product_id"
+                    referenceTable="catalog_product_entity" referenceColumn="entity_id"
+                    onDelete="CASCADE"/>
+
+        <!-- Indexes for common queries -->
+        <index referenceId="VT_PRODUCT_INQUIRY_PRODUCT_ID" indexType="btree">
+            <column name="product_id"/>
+        </index>
+        <index referenceId="VT_PRODUCT_INQUIRY_STATUS" indexType="btree">
+            <column name="status"/>
+        </index>
+        <index referenceId="VT_PRODUCT_INQUIRY_CUSTOMER_EMAIL" indexType="btree">
+            <column name="customer_email"/>
+        </index>
+    </table>
+</schema>

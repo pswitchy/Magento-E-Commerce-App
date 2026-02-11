@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Admin Inquiry Index Layout
+ *
+ * Defines the admin page layout for the inquiry listing.
+ * Uses a single-column layout and assigns the listing template
+ * to the content area.
+ *
+ * @category  Vt
+ * @package   Vt_ProductInquiry
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="Vt\ProductInquiry\Block\Adminhtml\InquiryListing"
+                   name="vt.inquiry.listing"
+                   template="Vt_ProductInquiry::inquiry/listing.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

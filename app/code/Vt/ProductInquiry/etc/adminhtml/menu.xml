@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Admin Menu Configuration
+ *
+ * Adds a "VT Netzwelt" top-level menu item with a "Product Inquiries"
+ * sub-item in the Magento admin sidebar. Protected by the
+ * Vt_ProductInquiry::inquiry_view ACL resource.
+ *
+ * @category  Vt
+ * @package   Vt_ProductInquiry
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <!-- Top-level menu item -->
+        <add id="Vt_ProductInquiry::main"
+             title="VT Netzwelt"
+             module="Vt_ProductInquiry"
+             sortOrder="90"
+             resource="Vt_ProductInquiry::inquiry"/>
+
+        <!-- Sub-menu item -->
+        <add id="Vt_ProductInquiry::inquiry_list"
+             title="Product Inquiries"
+             module="Vt_ProductInquiry"
+             sortOrder="10"
+             parent="Vt_ProductInquiry::main"
+             action="vtinquiry/inquiry/index"
+             resource="Vt_ProductInquiry::inquiry_view"/>
+    </menu>
+</config>
